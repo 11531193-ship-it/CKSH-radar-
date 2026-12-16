@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>成功師評雷達｜臺北市立成功高中教師評價與修課指南</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-light: #1a3f63;
+      --gold: #d4a017;
+      --gold-soft: #fef6dc;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --heart: #f97316;
+      --heart-bg: #fff7ed;
+      --heart-border: #fdba74;
+      --tomato: #ef4444;
+      --tomato-bg: #fef2f2;
+      --tomato-border: #fca5a5;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 22px 20px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 18px rgba(15, 41, 66, 0.22);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(212, 160, 23, 0.2);
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+    .brand h1 { font-size: 1.35rem; letter-spacing: 0.5px; }
+    .brand p { font-size: 0.82rem; color: #cbd5e1; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-gold:hover { background: #e3ae22; transform: translateY(-1px); }
+    .btn-outline-light { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.22); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-ghost { background: #f1f5f9; color: var(--text); }
+    .btn-ghost:hover { background: #e2e8f0; }
+
+    .sync-badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #facc15; }
+    .sync-dot.online { background: #4ade80; }
+
+    /* Main Container */
+    main { max-width: 1180px; margin: 22px auto 0; padding: 0 18px; }
+
+    /* Stats & Search Panel */
+    .control-panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 720px) {
+      .search-row { grid-template-columns: 1fr; }
+    }
+    .search-input-wrap { position: relative; }
+    .search-input-wrap input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input-wrap input:focus { border-color: var(--navy); }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+    select {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    /* Subject Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+    .tab {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .tab:hover { background: #e2e8f0; }
+    .tab.active { background: var(--navy); color: #fff; }
+
+    /* Quick Filter Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #854d0e;
+      font-weight: 600;
+    }
+
+    /* Stats Summary Bar */
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .summary-bar strong { color: var(--navy); }
+
+    /* Teacher Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 41, 66, 0.09);
+      border-color: #cbd5e1;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .teacher-name { font-size: 1.15rem; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .en-name { font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .badge-homeroom { background: var(--gold-soft); color: #854d0e; border: 1px solid #f3d27a; }
+    .badge-role { background: #f3e8ff; color: #7e22ce; }
+
+    .score-box {
+      text-align: right;
+      min-width: 64px;
+    }
+    .score-num { font-size: 1.45rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .score-num.empty { font-size: 0.9rem; color: #94a3b8; font-weight: 600; }
+    .score-count { font-size: 0.75rem; color: var(--muted); }
+
+    .card-bio {
+      font-size: 0.84rem;
+      color: #475569;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    /* Heart & Tomato Reaction Buttons */
+    .reaction-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .react-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .react-btn:hover { transform: scale(1.04); }
+    .react-btn.heart:hover, .react-btn.heart.active {
+      background: var(--heart-bg);
+      border-color: var(--heart-border);
+      color: #c2410c;
+    }
+    .react-btn.tomato:hover, .react-btn.tomato.active {
+      background: var(--tomato-bg);
+      border-color: var(--tomato-border);
+      color: #b91c1c;
+    }
+    .react-btn.lg {
+      padding: 8px 16px;
+      font-size: 0.94rem;
+    }
+    @keyframes bouncePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.24); }
+      100% { transform: scale(1); }
+    }
+    .react-pop { animation: bouncePop 0.25s ease; }
+
+    .card-footer {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .mini-bars { display: flex; gap: 10px; font-size: 0.78rem; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.18s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 5;
+    }
+    .modal-header h2 { font-size: 1.2rem; color: var(--navy); }
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #475569;
+    }
+    .close-btn:hover { background: #e2e8f0; }
+    .modal-body { padding: 20px 22px 26px; }
+
+    /* Detail Dashboard */
+    .detail-reaction-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .metric-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .metric-label { font-size: 0.78rem; color: var(--muted); }
+    .metric-val { font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .progress-track { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: var(--gold); border-radius: 999px; }
+
+    .official-note {
+      background: #f8fafc;
+      border-left: 4px solid var(--navy);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    /* Review List */
+    .review-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .review-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .review-text { font-size: 0.94rem; color: var(--text); white-space: pre-wrap; margin: 8px 0 10px; }
+    .review-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .like-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: #334155;
+    }
+    .like-btn.liked { background: #eff6ff; border-color: #60a5fa; color: #1d4ed8; font-weight: 600; }
+    .report-btn { background: none; border: none; color: #94a3b8; font-size: 0.78rem; cursor: pointer; }
+    .report-btn:hover { color: var(--danger); }
+
+    /* Forms */
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .form-group textarea { min-height: 95px; resize: vertical; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+    .star-picker { display: flex; gap: 6px; }
+    .star-btn {
+      font-size: 1.45rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #cbd5e1;
+      transition: transform 0.1s;
+    }
+    .star-btn.active { color: var(--gold); }
+    .star-btn:hover { transform: scale(1.15); }
+
+    .tag-selector { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag-opt {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      cursor: pointer;
+      background: #fff;
+      color: #475569;
+    }
+    .tag-opt.selected { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .notice-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      z-index: 200;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">🦋</div>
+      <div>
+        <h1>成功師評雷達 CKSH</h1>
+        <p>臺北市立成功高中｜115學年度導師速查・修課心得・送愛心🧡與砸番茄🍅</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="sync-badge" id="syncBadge" title="點擊右側設定可切換全校雲端同步">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncText">單機儲存模式</span>
+      </span>
+      <button class="btn btn-outline-light" onclick="openSettingsModal()">⚙️ 雲端同步 / 備份</button>
+      <button class="btn btn-gold" onclick="openReviewModal()">✍️ 寫評價 / 新增老師</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="control-panel">
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="text" placeholder="搜尋老師姓名、英文名、115學年度班級（如 101、210、318）或科別..." oninput="renderGrid()" />
+      </div>
+      <select id="sortSelect" onchange="renderGrid()">
+        <option value="default">排序：預設（有評價／互動優先）</option>
+        <option value="hearts">排序：最多愛心 🧡</option>
+        <option value="tomatoes">排序：最多番茄 🍅</option>
+        <option value="rating">排序：綜合評分由高到低</option>
+        <option value="reviews">排序：評價數最多</option>
+        <option value="homeroom">排序：115 導師班級順序</option>
+        <option value="name">排序：姓名筆畫／字母</option>
+      </select>
+      <button class="btn btn-ghost" onclick="resetFilters()">重置篩選</button>
+    </div>
+
+    <div class="tabs" id="subjectTabs"></div>
+
+    <div class="chips" id="quickChips">
+      <button class="chip" data-filter="homeroom" onclick="toggleQuickFilter('homeroom', this)">🏫 僅看 115 學年度導師</button>
+      <button class="chip" data-filter="hasReviews" onclick="toggleQuickFilter('hasReviews', this)">💬 已有學生評價</button>
+      <button class="chip" data-filter="hasHearts" onclick="toggleQuickFilter('hasHearts', this)">🧡 有人送愛心</button>
+      <button class="chip" data-filter="hasTomatoes" onclick="toggleQuickFilter('hasTomatoes', this)">🍅 有人砸番茄</button>
+      <button class="chip" data-tag="自編講義神" onclick="toggleTagFilter('自編講義神', this)">#自編講義神</button>
+      <button class="chip" data-tag="平常分數甜" onclick="toggleTagFilter('平常分數甜', this)">#平常分數甜</button>
+      <button class="chip" data-tag="課堂超好笑" onclick="toggleTagFilter('課堂超好笑', this)">#課堂超好笑</button>
+      <button class="chip" data-tag="段考抓題準" onclick="toggleTagFilter('段考抓題準', this)">#段考抓題準</button>
+      <button class="chip" data-tag="導師超暖" onclick="toggleTagFilter('導師超暖', this)">#導師超暖</button>
+    </div>
+  </section>
+
+  <div class="summary-bar">
+    <div id="resultSummary">載入中...</div>
+    <div>點選卡片上的 🧡 送愛心給喜歡的老師，或 🍅 砸番茄給討厭的老師</div>
+  </div>
+
+  <section class="grid" id="teacherGrid"></section>
+</main>
+
+<!-- Teacher Detail Modal -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="detailTitle">老師詳情</h2>
+        <div class="badges" id="detailBadges"></div>
+      </div>
+      <button class="close-btn" onclick="closeModal('detailModal')">×</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- Add Review / Teacher Modal -->
+<div class="modal-backdrop" id="reviewModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="reviewModalTitle">✍️ 撰寫修課評價 / 新增未收錄老師</h2>
+      <button class="close-btn" onclick="closeModal('reviewModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="notice-box">
+        <strong>成功人友善公約：</strong>請客觀分享上課節奏、講義筆記、小考與評分方式、班級經營風格，幫助學弟開學前做好準備；請勿進行人身攻擊、散播不實謠言或揭露隱私。
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:16px;">
+        <button class="btn btn-primary" id="modeExistingBtn" onclick="switchFormMode('existing')">為現有老師寫評價</button>
+        <button class="btn btn-ghost" id="modeNewBtn" onclick="switchFormMode('new')">新增未收錄老師（如體育／藝能／兼任）</button>
+      </div>
+
+      <form id="reviewForm" onsubmit="handleReviewSubmit(event)">
+        <div id="existingTeacherFields">
+          <div class="form-group">
+            <label>選擇老師（可先依科別篩選或直接選擇）</label>
+            <select id="teacherSelect" required></select>
+          </div>
+        </div>
+
+        <div id="newTeacherFields" style="display:none;">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>老師姓名 *</label>
+              <input id="newTeacherName" type="text" placeholder="例如：王小明" />
+            </div>
+            <div class="form-group">
+              <label>任教科別 *</label>
+              <select id="newTeacherSubject">
+                <option value="國文科">國文科</option>
+                <option value="英文科">英文科</option>
+                <option value="數學科">數學科</option>
+                <option value="物理科">物理科</option>
+                <option value="化學科">化學科</option>
+                <option value="生物科">生物科</option>
+                <option value="地球科學科">地球科學科</option>
+                <option value="歷史科">歷史科</option>
+                <option value="地理科">地理科</option>
+                <option value="公民與社會科">公民與社會科</option>
+                <option value="資訊與藝能科">資訊與藝能科</option>
+                <option value="體育與軍訓">體育與軍訓</option>
+                <option value="多元選修">多元選修</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>導師班級（選填）</label>
+              <input id="newTeacherHomeroom" type="text" placeholder="例如：120（非導師可留空）" />
+            </div>
+            <div class="form-group">
+              <label>備註／英文名（選填）</label>
+              <input id="newTeacherNote" type="text" placeholder="例如：多元選修／專任／兼課" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>修課年級與學期</label>
+            <select id="reviewSemester">
+              <option value="115-1（高一）">115-1（高一）</option>
+              <option value="115-1（高二）">115-1（高二）</option>
+              <option value="115-1（高三）">115-1（高三）</option>
+              <option value="114學年度">114 學年度</option>
+              <option value="113學年度及以前">113 學年度及以前</option>
+              <option value="多元選修／微課程">多元選修／微課程</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>小考／作業頻率</label>
+            <select id="reviewWorkload">
+              <option value="適中（照進度小考）">適中（照進度小考）</option>
+              <option value="偏少（考前複習為主）">偏少（考前複習為主）</option>
+              <option value="偏高（幾乎每週小考／抽背）">偏高（幾乎每週小考／抽背）</option>
+              <option value="報告／實作導向">報告／實作導向</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>教學清晰度（板書／講義／講解）</label>
+            <div class="star-picker" data-metric="clarity"></div>
+          </div>
+          <div class="form-group">
+            <label>平常成績甜度（平時分／調分）</label>
+            <div class="star-picker" data-metric="sweetness"></div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>課堂氣氛與互動</label>
+            <div class="star-picker" data-metric="vibe"></div>
+          </div>
+          <div class="form-group">
+            <label>段考／學測分科幫助度</label>
+            <div class="star-picker" data-metric="examHelp"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>點選特色標籤（可複選）</label>
+          <div class="tag-selector" id="formTagSelector"></div>
+        </div>
+
+        <div class="form-group">
+          <label>開學前必看心得與建議 *</label>
+          <textarea id="reviewComment" required placeholder="例如：老師會發自編講義，上課節奏偏快建議先預習；段考前會畫重點，平時筆記要按時交..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>匿名代稱（選填，預設為「匿名成功人」）</label>
+          <input id="reviewAuthor" type="text" maxlength="20" placeholder="例如：115級二類學長、高三指戰士" />
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('reviewModal')">取消</button>
+          <button type="submit" class="btn btn-gold">送出評價</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Cloud Sync & Backup Modal -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>⚙️ 全校雲端同步與資料備份</h2>
+      <button class="close-btn" onclick="closeModal('settingsModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="official-note">
+        <strong>如何讓全校同學跨手機／電腦共同使用？</strong><br />
+        1. 前往 <strong>Firebase Console</strong> 建立免費專案並啟用 <strong>Realtime Database</strong>。<br />
+        2. 複製資料庫網址（例如 <code>https://cksh-radar-default-rtdb.asia-southeast1.firebasedatabase.app</code>）貼入下方。<br />
+        3. 將本 <code>index.html</code> 放上 GitHub Pages，把網址分享給同學即可全校即時共用！
+      </div>
+
+      <div class="form-group">
+        <label>Firebase Realtime Database 網址（留空則為單機模式）</label>
+        <input id="firebaseUrlInput" type="url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" />
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px;">
+        <button class="btn btn-primary" onclick="saveFirebaseConfig()">儲存並立即同步</button>
+        <button class="btn btn-ghost" onclick="clearFirebaseConfig()">切回單機模式</button>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+
+      <h3 style="font-size:1rem; color:var(--navy); margin-bottom:10px;">📦 本機資料匯出／匯入（班級或社團傳檔用）</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
+        若不架設 Firebase，也可將大家寫好的評價與愛心／番茄紀錄匯出成 <code>.json</code> 檔傳到班群，其他人匯入即可合併。
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="exportData()">⬇️ 匯出所有評價、愛心與番茄資料 (JSON)</button>
+        <label class="btn btn-ghost" style="cursor:pointer;">
+          ⬆️ 匯入並合併 JSON
+          <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // =========================================================================
+  // 成功高中公開教師資料庫（彙整自成功高中官網各科教學團隊與 115 學年度導師名單）
+  // =========================================================================
+  const BASE_TEACHERS = [
+    // 國文科
+    { id: "ch-1", name: "謝紫琳", subject: "國文科", homeroom: "103", bio: "師大國文所畢。勉勵語：「我要變成自己的偶像」" },
+    { id: "ch-2", name: "游璧如", subject: "國文科", homeroom: "106", bio: "興趣專長包含閱讀、電影、心理輔導、桌遊。" },
+    { id: "ch-3", name: "謝曉青", subject: "國文科", homeroom: "108", bio: "彰師大國文碩士，專長國語朗讀與演說。" },
+    { id: "ch-4", name: "許奎文", subject: "國文科", homeroom: "113", bio: "師大國文所博士候選人，專長古典詩詞、現代詩與 C++。" },
+    { id: "ch-5", name: "謝素菁", subject: "國文科", homeroom: "205", bio: "師大國研所畢，專長中國哲學與文學鑑賞。" },
+    { id: "ch-6", name: "張正昀", subject: "國文科", homeroom: "206", bio: "勉勵語：「選擇你所愛的，愛你所選擇的」" },
+    { id: "ch-7", name: "李仁展", subject: "國文科", homeroom: "207", bio: "勉勵語：「念念不忘，必有迴響。」" },
+    { id: "ch-8", name: "呂蕙黛", subject: "國文科", homeroom: "209", bio: "研究領域為先秦道家哲學，勉勵語：「老師愛你，如同你愛你自己。」" },
+    { id: "ch-9", name: "陳怡君", subject: "國文科", homeroom: "213", bio: "師大國文系畢，專長書法與魏晉思想。" },
+    { id: "ch-10", name: "吳亭儀", subject: "國文科", homeroom: "304", bio: "專長語文教育、閱讀與藝文。" },
+    { id: "ch-11", name: "王淑麗", subject: "國文科", homeroom: "307", bio: "勉勵語：「學會愛與付出，生命將因此而充實美好」" },
+    { id: "ch-12", name: "張家豪", subject: "國文科", homeroom: "309", bio: "勉勵語：「對自己負責，對生活用心，努力朝向期待中的未來前進」" },
+    { id: "ch-13", name: "楊雅雯", subject: "國文科", homeroom: "315", bio: "專長文本分析與明代文學思想史。" },
+    { id: "ch-14", name: "江美儀", subject: "國文科", homeroom: "320", bio: "師大國文所碩士，長期任教成功高中。" },
+    { id: "ch-15", name: "林怡君", subject: "國文科", homeroom: "", bio: "國文科專任教師。" },
+    { id: "ch-16", name: "邱淑霞", subject: "國文科", homeroom: "", bio: "專長詩文賞析與古文朗讀。" },
+    { id: "ch-17", name: "林沅蓉", subject: "國文科", homeroom: "", bio: "師大國文所碩士，專長書法與篆刻。" },
+    { id: "ch-18", name: "黃羨惠", subject: "國文科", homeroom: "", bio: "專長吟詩作對說故事，親切熱情。" },
+    { id: "ch-19", name: "張麗花", subject: "國文科", homeroom: "", bio: "研究領域為甲骨文字與四書。" },
+    { id: "ch-20", name: "戴欣怡", subject: "國文科", homeroom: "", bio: "政大中文所畢，勉勵語：「做自己、不後悔、享受青春」" },
+    { id: "ch-21", name: "戴琡蓉", subject: "國文科", homeroom: "", bio: "專長作文指導。" },
+    { id: "ch-22", name: "邱允心", subject: "國文科", homeroom: "", bio: "專長語文教學與寫作。" },
+    { id: "ch-23", name: "陳羿坊", subject: "國文科", homeroom: "", bio: "國文科教師。" },
+
+    // 英文科
+    { id: "en-1", name: "洪秋萍", enName: "Chiu-ping", subject: "英文科", homeroom: "102", bio: "英文科教師。" },
+    { id: "en-2", name: "陳秀蘭", enName: "Orchid", subject: "英文科", homeroom: "104", bio: "英文科教師。" },
+    { id: "en-3", name: "張筠崴", enName: "Jennifer", subject: "英文科", homeroom: "212", bio: "英文科教師。" },
+    { id: "en-4", name: "陳國泰", enName: "Allen", subject: "英文科", homeroom: "214", bio: "英文科教師。" },
+    { id: "en-5", name: "李佳軒", enName: "Linus", subject: "英文科", homeroom: "215", bio: "英文科教師。" },
+    { id: "en-6", name: "曾維亭", enName: "Sherry", subject: "英文科", homeroom: "305", bio: "英文科教師。" },
+    { id: "en-7", name: "黃鈺雅", enName: "Yu-Ya", subject: "英文科", homeroom: "310", bio: "英文科教師。" },
+    { id: "en-8", name: "鍾寧", enName: "Jhong-Ning", subject: "英文科", homeroom: "316", bio: "英文科教師。" },
+    { id: "en-9", name: "蔡必箴", enName: "Bi-chen", subject: "英文科", homeroom: "317", bio: "英文科教師。" },
+    { id: "en-10", name: "陳淑娟", enName: "Sarah", subject: "英文科", homeroom: "", bio: "英文科教師。" },
+    { id: "en-11", name: "李岱融", enName: "Marina", subject: "英文科", homeroom: "", bio: "英文科教師。" },
+    { id: "en-12", name: "林詩螢", enName: "Firefly", subject: "英文科", homeroom: "", bio: "英文科教師。" },
+    { id: "en-13", name: "李宗蓉", enName: "Rosa", subject: "英文科", homeroom: "", bio: "英文科教師。" },
+    { id: "en-14", name: "許家瑋", enName: "Winnie", subject: "英文科", homeroom: "", bio: "英文科教師。" },
+    { id: "en-15", name: "李岳庭", enName: "Yue-ting", subject: "英文科", homeroom: "", bio: "英文科教師。" },
+    { id: "en-16", name: "孟令瑤", enName: "Ling-yao", subject: "英文科", homeroom: "", bio: "英文科教師。" },
+    { id: "en-17", name: "施雅格", enName: "Jun", subject: "英文科", homeroom: "", bio: "英文科教師。" },
+    { id: "en-18", name: "蔡力潔", enName: "Li-chieh", subject: "英文科", homeroom: "", bio: "英文科教師。" },
+    { id: "en-19", name: "邱馨嫻", enName: "Shelly", subject: "英文科", homeroom: "", bio: "英文科教師。" },
+    { id: "en-20", name: "鄭名秀", enName: "Michelle", subject: "英文科", homeroom: "", bio: "英文科教師。" },
+
+    // 數學科
+    { id: "ma-1", name: "葉德財", subject: "數學科", homeroom: "105", bio: "數學科教師。" },
+    { id: "ma-2", name: "吳卉蕎", subject: "數學科", homeroom: "107", bio: "淡江數研所畢，教育理念：發現孩子優點並啟發潛能。" },
+    { id: "ma-3", name: "劉國莉", subject: "數學科", homeroom: "114", bio: "清大數學所畢，勉勵語：每天踏實累積基本功，保有正向加速度。" },
+    { id: "ma-4", name: "洪鵬凱", subject: "數學科", homeroom: "117", bio: "數學科教師。" },
+    { id: "ma-5", name: "游經順", subject: "數學科", homeroom: "204", bio: "中正數學所畢，結合數學史與多元思考。" },
+    { id: "ma-6", name: "黃昭雅", subject: "數學科", homeroom: "210", bio: "清大數學博士，研究微分算子與非線性分析。" },
+    { id: "ma-7", name: "郭士豪", subject: "數學科", homeroom: "218", bio: "數學科教師。" },
+    { id: "ma-8", name: "梁順華", subject: "數學科", homeroom: "221", bio: "師大數學碩士，教育理念：「我教故我在」" },
+    { id: "ma-9", name: "陳君毅", subject: "數學科", homeroom: "306", bio: "師大數學系畢，教育理念：「成功三年，永遠保固」" },
+    { id: "ma-10", name: "徐錫賢", subject: "數學科", homeroom: "312", bio: "數學科教師。" },
+    { id: "ma-11", name: "袁弘昌", subject: "數學科", homeroom: "318", bio: "清大數學碩士，注重引導思考與合作學習。" },
+    { id: "ma-12", name: "陳彥宏", subject: "數學科", homeroom: "321", bio: "師大數學所畢，合譯多本數學科普經典著作。" },
+    { id: "ma-13", name: "劉奕均", subject: "數學科", homeroom: "", role: "115學年度科召集人", bio: "臺大數學系學士、師大數學碩士。" },
+    { id: "ma-14", name: "侯名軒", subject: "數學科", homeroom: "", role: "兼任註冊組長", bio: "數學科教師。" },
+    { id: "ma-15", name: "李仁琦", subject: "數學科", homeroom: "", bio: "中興應數所碩士。" },
+    { id: "ma-16", name: "蘇慧珍", subject: "數學科", homeroom: "", bio: "師大數學所畢，關注閱讀策略融入數學教學。" },
+    { id: "ma-17", name: "蔡佳燕", subject: "數學科", homeroom: "", bio: "數學科教師。" },
+    { id: "ma-18", name: "蔡金萍", subject: "數學科", homeroom: "", bio: "師大數學所畢，主張學思並重。" },
+    { id: "ma-19", name: "林世偉", subject: "數學科", homeroom: "", bio: "師大數學碩士，培養獨立學習數學的能力。" },
+    { id: "ma-20", name: "薛鈞聰", subject: "數學科", homeroom: "", bio: "師大數學所畢。" },
+    { id: "ma-21", name: "詹惠雯", subject: "數學科", homeroom: "", bio: "數學科教師。" },
+    { id: "ma-22", name: "王義榮", subject: "數學科", homeroom: "", bio: "成大應數碩士。" },
+    { id: "ma-23", name: "李維霆", subject: "數學科", homeroom: "", bio: "數學科教師。" },
+
+    // 物理科
+    { id: "ph-1", name: "郭德美", subject: "物理科", homeroom: "116", bio: "物理科教師。" },
+    { id: "ph-2", name: "鄭隆傑", subject: "物理科", homeroom: "211", bio: "物理科教師。" },
+    { id: "ph-3", name: "林信宏", subject: "物理科", homeroom: "217", bio: "物理科教師。" },
+    { id: "ph-4", name: "蔡豐光", subject: "物理科", homeroom: "219", bio: "物理科教師。" },
+    { id: "ph-5", name: "張彣鈺", subject: "物理科", homeroom: "220", bio: "物理科教師。" },
+    { id: "ph-6", name: "學牧民", subject: "物理科", homeroom: "313", bio: "物理科教師。" },
+    { id: "ph-7", name: "簡裕芳", subject: "物理科", homeroom: "", bio: "物理科教師。" },
+    { id: "ph-8", name: "徐碩志", subject: "物理科", homeroom: "", bio: "物理科教師。" },
+    { id: "ph-9", name: "劉佩琪", subject: "物理科", homeroom: "", bio: "物理科教師。" },
+    { id: "ph-10", name: "陳冠廷", subject: "物理科", homeroom: "", bio: "物理科教師。" },
+    { id: "ph-11", name: "陳威仁", subject: "物理科", homeroom: "", bio: "物理科教師。" },
+
+    // 化學科
+    { id: "cm-1", name: "陳瑄聆", subject: "化學科", homeroom: "119", bio: "成大化工碩士。" },
+    { id: "cm-2", name: "盧文顥", subject: "化學科", homeroom: "208", bio: "日本筑波大學碩士。" },
+    { id: "cm-3", name: "曾子綾", subject: "化學科", homeroom: "308", bio: "化學科教師。" },
+    { id: "cm-4", name: "謝東霖", subject: "化學科", homeroom: "311", bio: "化學科教師。" },
+    { id: "cm-5", name: "林玫君", subject: "化學科", homeroom: "314", bio: "化學科教師。" },
+    { id: "cm-6", name: "詹堯舜", subject: "化學科", homeroom: "319", bio: "化學科教師。" },
+    { id: "cm-7", name: "謝義孝", subject: "化學科", homeroom: "", bio: "師大化學碩士。" },
+    { id: "cm-8", name: "高綵苹", subject: "化學科", homeroom: "", bio: "師大化學碩士。" },
+    { id: "cm-9", name: "劉衍潭", subject: "化學科", homeroom: "", bio: "師大化學碩士。" },
+    { id: "cm-10", name: "施朱娟", subject: "化學科", homeroom: "", bio: "師大化學碩士。" },
+    { id: "cm-11", name: "劉俊庚", subject: "化學科", homeroom: "", bio: "師大化學博士。" },
+
+    // 生物科
+    { id: "bi-1", name: "王秀觀", subject: "生物科", homeroom: "101", bio: "師大生物碩士，專長遺傳學與分子生物學。" },
+    { id: "bi-2", name: "洪敬承", subject: "生物科", homeroom: "216", bio: "師大生物系畢，專長昆蟲、鳥類及爬蟲觀察。" },
+    { id: "bi-3", name: "魏蜀芬", subject: "生物科", homeroom: "", bio: "海大海洋生物所畢，專長生化與分子生物學。" },
+    { id: "bi-4", name: "陳慧君", subject: "生物科", homeroom: "", bio: "師大生物碩士，專長動物生理學與植物分類。" },
+    { id: "bi-5", name: "邱廷祐", subject: "生物科", homeroom: "", bio: "生物科教師。" },
+    { id: "bi-6", name: "吳庭瑜", subject: "生物科", homeroom: "", bio: "生物科教師。" },
+    { id: "bi-7", name: "許美蓮", subject: "生物科", homeroom: "", role: "兼課", bio: "師大生物所畢，專長顯微攝影與植物形態。" },
+
+    // 地球科學科
+    { id: "es-1", name: "傅怡雯", subject: "地球科學科", homeroom: "118", bio: "地球科學科教師。" },
+    { id: "es-2", name: "謝莉芬", subject: "地球科學科", homeroom: "", bio: "地球科學科教師。" },
+    { id: "es-3", name: "張硯香", subject: "地球科學科", homeroom: "", bio: "地球科學科教師。" },
+
+    // 歷史科
+    { id: "hi-1", name: "邱俊明", subject: "歷史科", homeroom: "109", bio: "歷史科教師。" },
+    { id: "hi-2", name: "賴志忠", subject: "歷史科", homeroom: "111", bio: "歷史科教師。" },
+    { id: "hi-3", name: "游振明", subject: "歷史科", homeroom: "115", bio: "歷史科教師。" },
+    { id: "hi-4", name: "劉先芸", subject: "歷史科", homeroom: "202", bio: "歷史科教師。" },
+    { id: "hi-5", name: "簡杏如", subject: "歷史科", homeroom: "302", bio: "歷史科教師。" },
+    { id: "hi-6", name: "劉柏沖", subject: "歷史科", homeroom: "", bio: "歷史科教師，曾開設台北城古蹟探索課程。" },
+    { id: "hi-7", name: "黃麗芬", subject: "歷史科", homeroom: "", bio: "歷史科教師。" },
+
+    // 地理科
+    { id: "ge-1", name: "胡立諄", subject: "地理科", homeroom: "112", bio: "臺大地理環境資源所畢。" },
+    { id: "ge-2", name: "黃琡勻", subject: "地理科", homeroom: "203", bio: "師大地理所畢。" },
+    { id: "ge-3", name: "魏玉蕙", subject: "地理科", homeroom: "301", bio: "臺大地理環境資源所畢。" },
+    { id: "ge-4", name: "王淑華", subject: "地理科", homeroom: "", bio: "師大地理系畢。" },
+    { id: "ge-5", name: "李禹璇", subject: "地理科", homeroom: "", bio: "臺大地理環境資源所畢。" },
+    { id: "ge-6", name: "林其民", subject: "地理科", homeroom: "", bio: "師大地理所畢。" },
+
+    // 公民與社會科
+    { id: "ci-1", name: "陳光耀", subject: "公民與社會科", homeroom: "110", bio: "公民與社會科教師。" },
+    { id: "ci-2", name: "蘇青葉", subject: "公民與社會科", homeroom: "201", bio: "公民與社會科教師。" },
+    { id: "ci-3", name: "楊聖怡", subject: "公民與社會科", homeroom: "303", bio: "公民與社會科教師。" },
+    { id: "ci-4", name: "陳孟愷", subject: "公民與社會科", homeroom: "", role: "兼任教務主任", bio: "公民與社會科教師。" },
+    { id: "ci-5", name: "張晏豪", subject: "公民與社會科", homeroom: "", bio: "公民與社會科教師。" },
+    { id: "ci-6", name: "胡義翎", subject: "公民與社會科", homeroom: "", bio: "公民與社會科教師。" },
+
+    // 資訊與藝能科
+    { id: "ar-1", name: "蔡妤涓", subject: "資訊與藝能科", homeroom: "", role: "資訊科", bio: "跨學科 STEAM 與資訊科技教學團隊。" },
+    { id: "ar-2", name: "吳毓凌", subject: "資訊與藝能科", homeroom: "", role: "美術科", bio: "美術科與跨領域設計教學團隊。" },
+    { id: "ar-3", name: "陳家祥", subject: "資訊與藝能科", homeroom: "", role: "生活科技", bio: "生活科技與 STEAM 實作教學團隊。" }
+  ];
+
+  const SUBJECTS = [
+    "全部科別", "國文科", "英文科", "數學科", "物理科", "化學科",
+    "生物科", "地球科學科", "歷史科", "地理科", "公民與社會科",
+    "資訊與藝能科", "體育與軍訓", "多元選修"
+  ];
+
+  const AVAILABLE_TAGS = [
+    "自編講義神", "板書超工整", "平常分數甜", "段考抓題準",
+    "課堂超好笑", "觀念超清晰", "導師超暖", "節奏偏快",
+    "小考頻率高", "管秩序較嚴", "不抓手機", "多元選修推"
+  ];
+
+  // State
+  let customTeachers = [];
+  let reviews = [];
+  let reactions = {}; // { [teacherId]: { hearts: number, tomatoes: number } }
+  let userReactions = {}; // { [teacherId]: "heart" | "tomato" }
+  let likedIds = [];
+  let activeSubject = "全部科別";
+  let quickFilters = { homeroom: false, hasReviews: false, hasHearts: false, hasTomatoes: false, tag: null };
+  let formMode = "existing";
+  let currentRatings = { clarity: 5, sweetness: 4, vibe: 5, examHelp: 5 };
+  let selectedFormTags = new Set();
+  let firebaseUrl = "";
+
+  const STORAGE_KEYS = {
+    REVIEWS: "cksh_radar_reviews_v1",
+    TEACHERS: "cksh_radar_custom_teachers_v1",
+    REACTIONS: "cksh_radar_reactions_v1",
+    USER_REACTIONS: "cksh_radar_user_reactions_v1",
+    LIKED: "cksh_radar_liked_v1",
+    FIREBASE: "cksh_radar_firebase_url_v1"
+  };
+
+  // Init
+  async function init() {
+    loadLocal();
+    renderSubjectTabs();
+    initFormControls();
+    updateSyncUI();
+    renderGrid();
+    if (firebaseUrl) {
+      await pullFromFirebase(false);
+    }
+  }
+
+  function loadLocal() {
+    try {
+      reviews = JSON.parse(localStorage.getItem(STORAGE_KEYS.REVIEWS) || "[]");
+      customTeachers = JSON.parse(localStorage.getItem(STORAGE_KEYS.TEACHERS) || "[]");
+      reactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.REACTIONS) || "{}");
+      userReactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER_REACTIONS) || "{}");
+      likedIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.LIKED) || "[]");
+      firebaseUrl = (localStorage.getItem(STORAGE_KEYS.FIREBASE) || "").trim().replace(/\/+$/, "");
+      document.getElementById("firebaseUrlInput").value = firebaseUrl;
+    } catch (e) {
+      reviews = []; customTeachers = []; reactions = {}; userReactions = {}; likedIds = [];
+    }
+  }
+
+  function saveLocal() {
+    localStorage.setItem(STORAGE_KEYS.REVIEWS, JSON.stringify(reviews));
+    localStorage.setItem(STORAGE_KEYS.TEACHERS, JSON.stringify(customTeachers));
+    localStorage.setItem(STORAGE_KEYS.REACTIONS, JSON.stringify(reactions));
+    localStorage.setItem(STORAGE_KEYS.USER_REACTIONS, JSON.stringify(userReactions));
+    localStorage.setItem(STORAGE_KEYS.LIKED, JSON.stringify(likedIds));
+  }
+
+  function getAllTeachers() {
+    const map = new Map();
+    [...BASE_TEACHERS, ...customTeachers].forEach(t => map.set(t.id, t));
+    return Array.from(map.values());
+  }
+
+  function getTeacherReactionCounts(teacherId) {
+    const r = reactions[teacherId] || { hearts: 0, tomatoes: 0 };
+    return {
+      hearts: Math.max(0, Number(r.hearts || 0)),
+      tomatoes: Math.max(0, Number(r.tomatoes || 0))
+    };
+  }
+
+  function getTeacherStats(teacherId) {
+    const list = reviews.filter(r => r.teacherId === teacherId && !r.hidden);
+    const { hearts, tomatoes } = getTeacherReactionCounts(teacherId);
+    if (!list.length) {
+      return { count: 0, overall: 0, clarity: 0, sweetness: 0, vibe: 0, examHelp: 0, topTags: [], workloads: {}, hearts, tomatoes };
+    }
+    const avg = key => +(list.reduce((s, r) => s + Number(r[key] || 0), 0) / list.length).toFixed(1);
+    const clarity = avg("clarity");
+    const sweetness = avg("sweetness");
+    const vibe = avg("vibe");
+    const examHelp = avg("examHelp");
+    const overall = +((clarity + sweetness + vibe + examHelp) / 4).toFixed(1);
+
+    const tagCounts = {};
+    const workloads = {};
+    list.forEach(r => {
+      (r.tags || []).forEach(t => tagCounts[t] = (tagCounts[t] || 0) + 1);
+      if (r.workload) workloads[r.workload] = (workloads[r.workload] || 0) + 1;
+    });
+    const topTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    return { count: list.length, overall, clarity, sweetness, vibe, examHelp, topTags, workloads, hearts, tomatoes };
+  }
+
+  // Heart & Tomato Toggle
+  async function toggleTeacherReaction(teacherId, type, event, refreshDetail = false) {
+    if (event) event.stopPropagation();
+    if (!reactions[teacherId]) reactions[teacherId] = { hearts: 0, tomatoes: 0 };
+
+    const current = userReactions[teacherId];
+    if (current === type) {
+      // 收回
+      delete userReactions[teacherId];
+      if (type === "heart") reactions[teacherId].hearts = Math.max(0, (reactions[teacherId].hearts || 1) - 1);
+      if (type === "tomato") reactions[teacherId].tomatoes = Math.max(0, (reactions[teacherId].tomatoes || 1) - 1);
+      showToast(type === "heart" ? "已收回愛心" : "已收回番茄");
+    } else {
+      // 若原本有選另一種，先扣除舊的
+      if (current === "heart") reactions[teacherId].hearts = Math.max(0, (reactions[teacherId].hearts || 1) - 1);
+      if (current === "tomato") reactions[teacherId].tomatoes = Math.max(0, (reactions[teacherId].tomatoes || 1) - 1);
+
+      userReactions[teacherId] = type;
+      if (type === "heart") {
+        reactions[teacherId].hearts = (reactions[teacherId].hearts || 0) + 1;
+        showToast("🧡 已送出一顆愛心給老師！");
+      } else {
+        reactions[teacherId].tomatoes = (reactions[teacherId].tomatoes || 0) + 1;
+        showToast("🍅 啪！已砸出一顆番茄！");
+      }
+    }
+
+    saveLocal();
+    renderGrid();
+    if (refreshDetail) openDetailModal(teacherId);
+    if (firebaseUrl) await pushToFirebase();
+  }
+
+  // Rendering
+  function renderSubjectTabs() {
+    const container = document.getElementById("subjectTabs");
+    container.innerHTML = SUBJECTS.map(s => `
+      <button class="tab ${s === activeSubject ? 'active' : ''}" onclick="selectSubject('${s}')">${s}</button>
+    `).join("");
+  }
+
+  function selectSubject(subject) {
+    activeSubject = subject;
+    renderSubjectTabs();
+    renderGrid();
+  }
+
+  function toggleQuickFilter(key, btn) {
+    quickFilters[key] = !quickFilters[key];
+    btn.classList.toggle("active", quickFilters[key]);
+    renderGrid();
+  }
+
+  function toggleTagFilter(tag, btn) {
+    if (quickFilters.tag === tag) {
+      quickFilters.tag = null;
+      btn.classList.remove("active");
+    } else {
+      quickFilters.tag = tag;
+      document.querySelectorAll(".chip[data-tag]").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    renderGrid();
+  }
+
+  function resetFilters() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("sortSelect").value = "default";
+    activeSubject = "全部科別";
+    quickFilters = { homeroom: false, hasReviews: false, hasHearts: false, hasTomatoes: false, tag: null };
+    document.querySelectorAll(".chip").forEach(el => el.classList.remove("active"));
+    renderSubjectTabs();
+    renderGrid();
+  }
+
+  function renderGrid() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const sort = document.getElementById("sortSelect").value;
+    const allTeachers = getAllTeachers();
+
+    let enriched = allTeachers.map(t => ({ ...t, stats: getTeacherStats(t.id) }));
+
+    enriched = enriched.filter(t => {
+      if (activeSubject !== "全部科別" && t.subject !== activeSubject) return false;
+      if (quickFilters.homeroom && !t.homeroom) return false;
+      if (quickFilters.hasReviews && t.stats.count === 0) return false;
+      if (quickFilters.hasHearts && t.stats.hearts === 0) return false;
+      if (quickFilters.hasTomatoes && t.stats.tomatoes === 0) return false;
+      if (quickFilters.tag && !t.stats.topTags.some(([tag]) => tag === quickFilters.tag)) return false;
+      if (q) {
+        const hay = `${t.name} ${t.enName || ""} ${t.subject} ${t.homeroom || ""} ${t.role || ""} ${t.bio || ""}`.toLowerCase();
+        const revMatch = reviews.some(r => r.teacherId === t.id && !r.hidden && (r.comment || "").toLowerCase().includes(q));
+        if (!hay.includes(q) && !revMatch) return false;
+      }
+      return true;
+    });
+
+    enriched.sort((a, b) => {
+      if (sort === "hearts") return (b.stats.hearts - a.stats.hearts) || (b.stats.overall - a.stats.overall);
+      if (sort === "tomatoes") return (b.stats.tomatoes - a.stats.tomatoes) || (b.stats.count - a.stats.count);
+      if (sort === "rating") return (b.stats.overall - a.stats.overall) || (b.stats.count - a.stats.count);
+      if (sort === "reviews") return (b.stats.count - a.stats.count) || (b.stats.overall - a.stats.overall);
+      if (sort === "homeroom") {
+        const ah = a.homeroom ? parseInt(a.homeroom, 10) : 9999;
+        const bh = b.homeroom ? parseInt(b.homeroom, 10) : 9999;
+        return ah - bh;
+      }
+      if (sort === "name") return a.name.localeCompare(b.name, "zh-Hant");
+      // default: reviewed or reacted first, then homeroom
+      const aActivity = a.stats.count * 3 + a.stats.hearts + a.stats.tomatoes;
+      const bActivity = b.stats.count * 3 + b.stats.hearts + b.stats.tomatoes;
+      if (bActivity !== aActivity) return bActivity - aActivity;
+      if (Boolean(b.homeroom) !== Boolean(a.homeroom)) return Boolean(b.homeroom) - Boolean(a.homeroom);
+      return a.subject.localeCompare(b.subject, "zh-Hant");
+    });
+
+    const totalReviews = reviews.filter(r => !r.hidden).length;
+    const totalHearts = Object.values(reactions).reduce((sum, r) => sum + Number(r.hearts || 0), 0);
+    const totalTomatoes = Object.values(reactions).reduce((sum, r) => sum + Number(r.tomatoes || 0), 0);
+    document.getElementById("resultSummary").innerHTML =
+      `顯示 <strong>${enriched.length}</strong> 位老師（全校收錄 ${allTeachers.length} 位｜<strong>${totalReviews}</strong> 則評價｜🧡 <strong>${totalHearts}</strong>｜🍅 <strong>${totalTomatoes}</strong>）`;
+
+    const grid = document.getElementById("teacherGrid");
+    if (!enriched.length) {
+      grid.innerHTML = `
+        <div class="empty-state" style="grid-column:1/-1;">
+          <p style="font-size:1.05rem; margin-bottom:10px;">找不到符合條件的老師</p>
+          <button class="btn btn-primary" onclick="openReviewModal(null, true)">➕ 手動新增這位老師並寫第一則評價</button>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = enriched.map(t => {
+      const s = t.stats;
+      const myReact = userReactions[t.id];
+      const tagsHtml = s.topTags.length
+        ? s.topTags.slice(0, 3).map(([tag, c]) => `<span class="mini-tag">#${escapeHtml(tag)} (${c})</span>`).join("")
+        : `<span class="mini-tag" style="color:#94a3b8;">尚無標籤・歡迎補充</span>`;
+
+      return `
+        <article class="card" onclick="openDetailModal('${t.id}')">
+          <div>
+            <div class="card-top">
+              <div>
+                <div class="teacher-name">
+                  ${escapeHtml(t.name)}
+                  ${t.enName ? `<span class="en-name">(${escapeHtml(t.enName)})</span>` : ""}
+                </div>
+                <div class="badges">
+                  <span class="badge">${escapeHtml(t.subject)}</span>
+                  ${t.homeroom ? `<span class="badge badge-homeroom">115導師・${escapeHtml(t.homeroom)}班</span>` : ""}
+                  ${t.role ? `<span class="badge badge-role">${escapeHtml(t.role)}</span>` : ""}
+                </div>
+              </div>
+              <div class="score-box">
+                ${s.count > 0
+                  ? `<div class="score-num">★ ${s.overall}</div><div class="score-count">${s.count} 則評價</div>`
+                  : `<div class="score-num empty">待評價</div><div class="score-count">搶頭香</div>`
+                }
+              </div>
+            </div>
+            <p class="card-bio" style="margin-top:10px;">${escapeHtml(t.bio || "臺北市立成功高級中學任課教師。")}</p>
+          </div>
+          <div>
+            <div class="tag-row" style="margin-bottom:10px;">${tagsHtml}</div>
+            <div class="card-footer">
+              <div class="reaction-bar">
+                <button type="button" class="react-btn heart ${myReact === 'heart' ? 'active' : ''}"
+                  title="送愛心給喜歡的老師"
+                  onclick="toggleTeacherReaction('${t.id}', 'heart', event, false)">
+                  🧡 <span>${s.hearts}</span>
+                </button>
+                <button type="button" class="react-btn tomato ${myReact === 'tomato' ? 'active' : ''}"
+                  title="砸番茄給討厭的老師"
+                  onclick="toggleTeacherReaction('${t.id}', 'tomato', event, false)">
+                  🍅 <span>${s.tomatoes}</span>
+                </button>
+              </div>
+              <span style="color:var(--navy); font-weight:600;">詳情 →</span>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  // Detail Modal
+  function openDetailModal(teacherId) {
+    const teacher = getAllTeachers().find(t => t.id === teacherId);
+    if (!teacher) return;
+    const s = getTeacherStats(teacherId);
+    const myReact = userReactions[teacherId];
+    const list = reviews.filter(r => r.teacherId === teacherId && !r.hidden).sort((a, b) => b.createdAt - a.createdAt);
+
+    document.getElementById("detailTitle").textContent = `${teacher.name} 老師 ${teacher.enName ? `(${teacher.enName})` : ""}`;
+    document.getElementById("detailBadges").innerHTML = `
+      <span class="badge">${escapeHtml(teacher.subject)}</span>
+      ${teacher.homeroom ? `<span class="badge badge-homeroom">115學年度 ${escapeHtml(teacher.homeroom)} 班導師</span>` : ""}
+      ${teacher.role ? `<span class="badge badge-role">${escapeHtml(teacher.role)}</span>` : ""}
+    `;
+
+    const metricBar = (label, val) => `
+      <div class="metric-card">
+        <div class="metric-label">${label}</div>
+        <div class="metric-val">${s.count ? val : "—"}</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${s.count ? (val / 5) * 100 : 0}%"></div></div>
+      </div>`;
+
+    const workloadSummary = Object.entries(s.workloads)
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `<span class="mini-tag">${escapeHtml(k)}：${Math.round((v / s.count) * 100)}%</span>`)
+      .join(" ");
+
+    const reviewsHtml = list.length ? list.map(r => {
+      const isLiked = likedIds.includes(r.id);
+      const dateStr = new Date(r.createdAt).toLocaleDateString("zh-TW");
+      return `
+        <div class="review-card">
+          <div class="review-meta">
+            <span><strong>${escapeHtml(r.author || "匿名成功人")}</strong>・${escapeHtml(r.semester || "近期修課")}・${escapeHtml(r.workload || "")}</span>
+            <span>${dateStr}</span>
+          </div>
+          <div class="mini-bars" style="margin-bottom:8px; color:var(--navy); font-weight:600;">
+            <span>教學清晰 ${r.clarity}★</span>
+            <span>平常甜度 ${r.sweetness}★</span>
+            <span>課堂氣氛 ${r.vibe}★</span>
+            <span>大考幫助 ${r.examHelp}★</span>
+          </div>
+          <div class="tag-row">${(r.tags || []).map(tag => `<span class="mini-tag">#${escapeHtml(tag)}</span>`).join("")}</div>
+          <p class="review-text">${escapeHtml(r.comment)}</p>
+          <div class="review-actions">
+            <button class="like-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${r.id}', '${teacherId}')">
+              👍 有幫助 (${r.likes || 0})
+            </button>
+            <button class="report-btn" onclick="reportReview('${r.id}', '${teacherId}')">🚩 檢舉不當內容</button>
+          </div>
+        </div>`;
+    }).join("") : `
+      <div class="empty-state">
+        <p style="margin-bottom:12px;">目前還沒有同學分享 <strong>${escapeHtml(teacher.name)}</strong> 老師的修課細節。</p>
+        <button class="btn btn-gold" onclick="closeModal('detailModal'); openReviewModal('${teacherId}')">✍️ 成為第一位分享的成功人</button>
+      </div>`;
+
+    document.getElementById("detailBody").innerHTML = `
+      <div class="official-note">
+        <strong>公開簡介：</strong>${escapeHtml(teacher.bio || "臺北市立成功高級中學任課教師。")}
+      </div>
+
+      <div class="detail-reaction-panel">
+        <div>
+          <div style="font-weight:700; color:var(--navy); font-size:0.96rem;">同學好感度表態</div>
+          <div style="font-size:0.82rem; color:var(--muted);">
+            目前累積 <strong>${s.hearts}</strong> 顆愛心 🧡 ｜ <strong>${s.tomatoes}</strong> 顆番茄 🍅
+          </div>
+        </div>
+        <div class="reaction-bar">
+          <button type="button" class="react-btn lg heart ${myReact === 'heart' ? 'active' : ''}"
+            onclick="toggleTeacherReaction('${teacherId}', 'heart', event, true)">
+            🧡 送愛心 (${s.hearts})
+          </button>
+          <button type="button" class="react-btn lg tomato ${myReact === 'tomato' ? 'active' : ''}"
+            onclick="toggleTeacherReaction('${teacherId}', 'tomato', event, true)">
+            🍅 砸番茄 (${s.tomatoes})
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="font-size:1.05rem; font-weight:700; color:var(--navy);">
+          開學前評分儀表板 ${s.count ? `（綜合 ★ ${s.overall} / ${s.count} 則）` : ""}
+        </div>
+        <button class="btn btn-gold" onclick="closeModal('detailModal'); openReviewModal('${teacherId}')">✍️ 幫這位老師寫評價</button>
+      </div>
+      <div class="metrics-grid">
+        ${metricBar("教學清晰度", s.clarity)}
+        ${metricBar("平常成績甜度", s.sweetness)}
+        ${metricBar("課堂氣氛互動", s.vibe)}
+        ${metricBar("段考／大考幫助", s.examHelp)}
+      </div>
+      ${s.count ? `
+        <div style="margin-bottom:14px;">
+          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:6px;">常見小考／作業型態：</div>
+          <div class="tag-row">${workloadSummary}</div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:6px;">學生熱門標籤：</div>
+          <div class="tag-row">${s.topTags.map(([t, c]) => `<span class="mini-tag" style="background:var(--gold-soft); color:#854d0e;">#${escapeHtml(t)} ×${c}</span>`).join("") || "<span class='mini-tag'>無</span>"}</div>
+        </div>
+      ` : ""}
+      <h3 style="font-size:1rem; color:var(--navy); margin-bottom:12px;">學生修課心得（${list.length}）</h3>
+      ${reviewsHtml}
+    `;
+
+    openModal("detailModal");
+  }
+
+  // Review Form
+  function initFormControls() {
+    document.querySelectorAll(".star-picker").forEach(picker => {
+      const metric = picker.dataset.metric;
+      renderStarPicker(picker, metric);
+    });
+    const tagBox = document.getElementById("formTagSelector");
+    tagBox.innerHTML = AVAILABLE_TAGS.map(tag => `
+      <span class="tag-opt" onclick="toggleFormTag('${tag}', this)">#${tag}</span>
+    `).join("");
+  }
+
+  function renderStarPicker(picker, metric) {
+    picker.innerHTML = [1, 2, 3, 4, 5].map(n => `
+      <button type="button" class="star-btn ${n <= currentRatings[metric] ? 'active' : ''}"
+        onclick="setRating('${metric}', ${n})">★</button>
+    `).join("");
+  }
+
+  function setRating(metric, val) {
+    currentRatings[metric] = val;
+    const picker = document.querySelector(`.star-picker[data-metric="${metric}"]`);
+    renderStarPicker(picker, metric);
+  }
+
+  function toggleFormTag(tag, el) {
+    if (selectedFormTags.has(tag)) {
+      selectedFormTags.delete(tag);
+      el.classList.remove("selected");
+    } else {
+      selectedFormTags.add(tag);
+      el.classList.add("selected");
+    }
+  }
+
+  function switchFormMode(mode) {
+    formMode = mode;
+    document.getElementById("existingTeacherFields").style.display = mode === "existing" ? "block" : "none";
+    document.getElementById("newTeacherFields").style.display = mode === "new" ? "block" : "none";
+    document.getElementById("modeExistingBtn").className = mode === "existing" ? "btn btn-primary" : "btn btn-ghost";
+    document.getElementById("modeNewBtn").className = mode === "new" ? "btn btn-primary" : "btn btn-ghost";
+    document.getElementById("teacherSelect").required = mode === "existing";
+    document.getElementById("newTeacherName").required = mode === "new";
+  }
+
+  function openReviewModal(preselectTeacherId = null, startNewMode = false) {
+    const select = document.getElementById("teacherSelect");
+    const teachers = getAllTeachers().sort((a, b) => a.subject.localeCompare(b.subject, "zh-Hant") || a.name.localeCompare(b.name, "zh-Hant"));
+    select.innerHTML = teachers.map(t =>
+      `<option value="${t.id}">[${t.subject}] ${t.name}${t.homeroom ? `（115導師 ${t.homeroom}班）` : ""}</option>`
+    ).join("");
+
+    if (preselectTeacherId) select.value = preselectTeacherId;
+    switchFormMode(startNewMode ? "new" : "existing");
+    selectedFormTags.clear();
+    document.querySelectorAll(".tag-opt").forEach(el => el.classList.remove("selected"));
+    document.getElementById("reviewComment").value = "";
+    document.getElementById("reviewAuthor").value = "";
+    openModal("reviewModal");
+  }
+
+  async function handleReviewSubmit(e) {
+    e.preventDefault();
+    let teacherId = document.getElementById("teacherSelect").value;
+
+    if (formMode === "new") {
+      const name = document.getElementById("newTeacherName").value.trim();
+      const subject = document.getElementById("newTeacherSubject").value;
+      const homeroom = document.getElementById("newTeacherHomeroom").value.trim();
+      const note = document.getElementById("newTeacherNote").value.trim();
+      if (!name) return showToast("請輸入老師姓名");
+      teacherId = "custom-" + Date.now();
+      const newTeacher = { id: teacherId, name, subject, homeroom, role: note, bio: "由成功高中同學熱心新增收錄。" };
+      customTeachers.push(newTeacher);
+    }
+
+    const comment = document.getElementById("reviewComment").value.trim();
+    if (comment.length < 6) return showToast("請至少輸入 6 個字以上的具體修課心得！");
+
+    const newReview = {
+      id: "rev-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      teacherId,
+      semester: document.getElementById("reviewSemester").value,
+      workload: document.getElementById("reviewWorkload").value,
+      clarity: currentRatings.clarity,
+      sweetness: currentRatings.sweetness,
+      vibe: currentRatings.vibe,
+      examHelp: currentRatings.examHelp,
+      tags: Array.from(selectedFormTags),
+      comment,
+      author: document.getElementById("reviewAuthor").value.trim() || "匿名成功人",
+      likes: 0,
+      reports: 0,
+      hidden: false,
+      createdAt: Date.now()
+    };
+
+    reviews.unshift(newReview);
+    saveLocal();
+    closeModal("reviewModal");
+    renderGrid();
+    openDetailModal(teacherId);
+    showToast("✅ 評價已發布！感謝造福成功學弟");
+
+    if (firebaseUrl) await pushToFirebase();
+  }
+
+  async function toggleLike(reviewId, teacherId) {
+    const rev = reviews.find(r => r.id === reviewId);
+    if (!rev) return;
+    if (likedIds.includes(reviewId)) {
+      likedIds = likedIds.filter(id => id !== reviewId);
+      rev.likes = Math.max(0, (rev.likes || 1) - 1);
+    } else {
+      likedIds.push(reviewId);
+      rev.likes = (rev.likes || 0) + 1;
+    }
+    saveLocal();
+    openDetailModal(teacherId);
+    if (firebaseUrl) await pushToFirebase();
+  }
+
+  async function reportReview(reviewId, teacherId) {
+    if (!confirm("確定要檢舉這則評價含有不當或人身攻擊內容嗎？（累積達 2 次檢舉將自動隱藏）")) return;
+    const rev = reviews.find(r => r.id === reviewId);
+    if (!rev) return;
+    rev.reports = (rev.reports || 0) + 1;
+    if (rev.reports >= 2) rev.hidden = true;
+    saveLocal();
+    renderGrid();
+    openDetailModal(teacherId);
+    showToast("已記錄檢舉，感謝共同維護友善環境");
+    if (firebaseUrl) await pushToFirebase();
+  }
+
+  // Firebase Realtime Database Sync (REST API — 零套件依賴)
+  function updateSyncUI() {
+    const dot = document.getElementById("syncDot");
+    const text = document.getElementById("syncText");
+    if (firebaseUrl) {
+      dot.classList.add("online");
+      text.textContent = "雲端同步中";
+    } else {
+      dot.classList.remove("online");
+      text.textContent = "單機儲存模式";
+    }
+  }
+
+  async function saveFirebaseConfig() {
+    const val = document.getElementById("firebaseUrlInput").value.trim().replace(/\/+$/, "");
+    if (!val || !val.startsWith("https://")) return showToast("請輸入有效的 https:// Firebase 網址");
+    firebaseUrl = val;
+    localStorage.setItem(STORAGE_KEYS.FIREBASE, firebaseUrl);
+    updateSyncUI();
+    await pullFromFirebase(true);
+    closeModal("settingsModal");
+  }
+
+  function clearFirebaseConfig() {
+    firebaseUrl = "";
+    localStorage.removeItem(STORAGE_KEYS.FIREBASE);
+    document.getElementById("firebaseUrlInput").value = "";
+    updateSyncUI();
+    showToast("已切回本機儲存模式");
+  }
+
+  function mergeReactions(localObj, remoteObj) {
+    const merged = { ...remoteObj };
+    Object.keys(localObj || {}).forEach(tid => {
+      const l = localObj[tid] || { hearts: 0, tomatoes: 0 };
+      const r = merged[tid] || { hearts: 0, tomatoes: 0 };
+      merged[tid] = {
+        hearts: Math.max(Number(l.hearts || 0), Number(r.hearts || 0)),
+        tomatoes: Math.max(Number(l.tomatoes || 0), Number(r.tomatoes || 0))
+      };
+    });
+    return merged;
+  }
+
+  async function pullFromFirebase(mergeLocal = true) {
+    if (!firebaseUrl) return;
+    try {
+      const res = await fetch(`${firebaseUrl}/cksh_radar.json`);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (data) {
+        const remoteReviews = Array.isArray(data.reviews) ? data.reviews : [];
+        const remoteTeachers = Array.isArray(data.customTeachers) ? data.customTeachers : [];
+        const remoteReactions = (data.reactions && typeof data.reactions === "object") ? data.reactions : {};
+        if (mergeLocal) {
+          const revMap = new Map([...remoteReviews, ...reviews].map(r => [r.id, r]));
+          const tMap = new Map([...remoteTeachers, ...customTeachers].map(t => [t.id, t]));
+          reviews = Array.from(revMap.values());
+          customTeachers = Array.from(tMap.values());
+          reactions = mergeReactions(reactions, remoteReactions);
+          saveLocal();
+          await pushToFirebase();
+        } else {
+          reviews = remoteReviews;
+          customTeachers = remoteTeachers;
+          reactions = remoteReactions;
+          saveLocal();
+        }
+        renderGrid();
+        showToast("☁️ 已成功與雲端資料庫同步");
+      } else {
+        await pushToFirebase();
+      }
+    } catch (err) {
+      showToast("⚠️ 雲端連線失敗，請確認 Firebase 權限規則與網址");
+    }
+  }
+
+  async function pushToFirebase() {
+    if (!firebaseUrl) return;
+    try {
+      await fetch(`${firebaseUrl}/cksh_radar.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, customTeachers, reactions, updatedAt: Date.now() })
+      });
+    } catch (err) {
+      console.error("Firebase sync error:", err);
+    }
+  }
+
+  // Export & Import JSON
+  function exportData() {
+    const payload = { school: "CKSH", exportedAt: new Date().toISOString(), reviews, customTeachers, reactions };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `cksh_teacher_radar_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    showToast("已匯出 JSON 備份檔");
+  }
+
+  function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        const revMap = new Map([...reviews, ...(parsed.reviews || [])].map(r => [r.id, r]));
+        const tMap = new Map([...customTeachers, ...(parsed.customTeachers || [])].map(t => [t.id, t]));
+        reviews = Array.from(revMap.values());
+        customTeachers = Array.from(tMap.values());
+        reactions = mergeReactions(reactions, parsed.reactions || {});
+        saveLocal();
+        renderGrid();
+        if (firebaseUrl) await pushToFirebase();
+        closeModal("settingsModal");
+        showToast("✅ 已成功匯入並合併資料！");
+      } catch {
+        showToast("❌ 檔案格式錯誤，請選擇正確的 JSON 檔");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // Utilities
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+  function openSettingsModal() { openModal("settingsModal"); }
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  document.querySelectorAll(".modal-backdrop").forEach(el => {
+    el.addEventListener("click", e => { if (e.target === el) el.classList.remove("open"); });
+  });
+
+  init();
+</script>
+</body>
+</html>
